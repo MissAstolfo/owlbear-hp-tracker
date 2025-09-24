@@ -16,9 +16,31 @@ import { useListRooms, useListThemes } from "../../../api/dddiceApi.ts";
 import OBR from "@owlbear-rodeo/sdk";
 import { isNull } from "lodash";
 import { useShallow } from "zustand/react/shallow";
+import { useDiceRollerStore } from "./diceRollerStore";
 
 type DiceTrayProps = {
     classes: string;
+};
+
+export const DiceModifierBox = () => {
+  const modifier = useDiceRollerStore((s) => s.modifier);
+  const setModifier = useDiceRollerStore((s) => s.setModifier);
+
+  return (
+    <div style={{ marginBottom: "0.5rem" }}>
+      <label>
+        Modifier:{" "}
+        <input
+          type="number"
+          min={-99}
+          max={99}
+          value={modifier}
+          onChange={(e) => setModifier(parseInt(e.target.value, 10) || 0)}
+          style={{ width: "3rem", textAlign: "center" }}
+        />
+      </label>
+    </div>
+  );
 };
 
 export const DiceTray = (props: DiceTrayProps) => {
