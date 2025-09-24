@@ -18,13 +18,22 @@ export type DiceRoller = {
     setDddiceExtensionLoaded: (dddiceExtensionLoaded: boolean) => void;
 };
 
-export const diceRollerStore = createStore<DiceRoller>()((set) => ({
-    roller: new ThreeDDice(),
-    rollerApi: null,
-    setRollerApi: (api) =>
-        set(() => {
-            return { rollerApi: api };
-        }),
+interface DiceRoller {
+  roller: ThreeDDice;
+  rollerApi: any;
+  setRollerApi: (api: any) => void;
+  modifier: number;
+  setModifier: (mod: number) => void;
+}
+
+export const useDiceRollerStore = create<DiceRoller>((set) => ({
+  roller: new ThreeDDice(),
+  rollerApi: null,
+  setRollerApi: (api) => set(() => ({ rollerApi: api })),
+  modifier: 0,
+  setModifier: (mod) =>
+    set(() => ({ modifier: Math.max(-99, Math.min(99, mod)) })),
+}));
     initialized: false,
     setInitialized: (initialized: boolean) => set(() => ({ initialized: initialized })),
     theme: null,
